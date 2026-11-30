@@ -1,0 +1,828 @@
+{
+  "ift": [
+    {
+      "function_id": "MDM-S01",
+      "kind": "Tampil",
+      "step": "Buka Dashboard OEE per Line sebagai GL",
+      "expected": "Layar tampil sesuai Screen Image, data terisi",
+      "test_id": "IFT-MDM-S01-01"
+    },
+    {
+      "function_id": "MDM-S01",
+      "kind": "Filter",
+      "step": "Isi filter Line lalu cari",
+      "expected": "Hanya data yang cocok dengan Line yang tampil",
+      "test_id": "IFT-MDM-S01-02"
+    },
+    {
+      "function_id": "MDM-S01",
+      "kind": "Filter",
+      "step": "Isi filter Tanggal lalu cari",
+      "expected": "Hanya data yang cocok dengan Tanggal yang tampil",
+      "test_id": "IFT-MDM-S01-03"
+    },
+    {
+      "function_id": "MDM-S01",
+      "kind": "Filter",
+      "step": "Isi filter Shift lalu cari",
+      "expected": "Hanya data yang cocok dengan Shift yang tampil",
+      "test_id": "IFT-MDM-S01-04"
+    },
+    {
+      "function_id": "MDM-S01",
+      "kind": "Tombol",
+      "step": "Klik Unduh Laporan",
+      "expected": "Aksi Unduh Laporan berjalan sesuai Function Outline",
+      "test_id": "IFT-MDM-S01-05"
+    },
+    {
+      "function_id": "MDM-S01",
+      "kind": "Hak akses",
+      "step": "Login sebagai Admin IT",
+      "expected": "Hanya bisa melihat, tombol ubah tidak aktif",
+      "test_id": "IFT-MDM-S01-06"
+    },
+    {
+      "function_id": "MDM-S01",
+      "kind": "Hak akses",
+      "step": "Login sebagai GL",
+      "expected": "Hanya bisa melihat, tombol ubah tidak aktif",
+      "test_id": "IFT-MDM-S01-07"
+    },
+    {
+      "function_id": "MDM-S01",
+      "kind": "Hak akses",
+      "step": "Login sebagai TL",
+      "expected": "Hanya bisa melihat, tombol ubah tidak aktif",
+      "test_id": "IFT-MDM-S01-08"
+    },
+    {
+      "function_id": "MDM-S01",
+      "kind": "Hak akses",
+      "step": "Login sebagai Maintenance",
+      "expected": "Hanya bisa melihat, tombol ubah tidak aktif",
+      "test_id": "IFT-MDM-S01-09"
+    },
+    {
+      "function_id": "MDM-S01",
+      "kind": "Hak akses",
+      "step": "Login sebagai SH",
+      "expected": "Hanya bisa melihat, tombol ubah tidak aktif",
+      "test_id": "IFT-MDM-S01-10"
+    },
+    {
+      "function_id": "MDM-S02",
+      "kind": "Tampil",
+      "step": "Buka Master Mesin dan Line sebagai GL",
+      "expected": "Layar tampil sesuai Screen Image, data terisi",
+      "test_id": "IFT-MDM-S02-01"
+    },
+    {
+      "function_id": "MDM-S02",
+      "kind": "Filter",
+      "step": "Isi filter Line lalu cari",
+      "expected": "Hanya data yang cocok dengan Line yang tampil",
+      "test_id": "IFT-MDM-S02-02"
+    },
+    {
+      "function_id": "MDM-S02",
+      "kind": "Filter",
+      "step": "Isi filter Kode/Nama mesin lalu cari",
+      "expected": "Hanya data yang cocok dengan Kode/Nama mesin yang tampil",
+      "test_id": "IFT-MDM-S02-03"
+    },
+    {
+      "function_id": "MDM-S02",
+      "kind": "Tombol",
+      "step": "Klik Search",
+      "expected": "Aksi Search berjalan sesuai Function Outline",
+      "test_id": "IFT-MDM-S02-04"
+    },
+    {
+      "function_id": "MDM-S02",
+      "kind": "Tombol",
+      "step": "Klik Add",
+      "expected": "Aksi Add berjalan sesuai Function Outline",
+      "test_id": "IFT-MDM-S02-05"
+    },
+    {
+      "function_id": "MDM-S02",
+      "kind": "Tombol",
+      "step": "Klik Edit",
+      "expected": "Aksi Edit berjalan sesuai Function Outline",
+      "test_id": "IFT-MDM-S02-06"
+    },
+    {
+      "function_id": "MDM-S02",
+      "kind": "Tombol",
+      "step": "Klik Delete",
+      "expected": "Aksi Delete berjalan sesuai Function Outline",
+      "test_id": "IFT-MDM-S02-07"
+    },
+    {
+      "function_id": "MDM-S02",
+      "kind": "Hak akses",
+      "step": "Login sebagai TL",
+      "expected": "Hanya bisa melihat, tombol ubah tidak aktif",
+      "test_id": "IFT-MDM-S02-08"
+    },
+    {
+      "function_id": "MDM-S02",
+      "kind": "Hak akses",
+      "step": "Login sebagai Maintenance",
+      "expected": "Hanya bisa melihat, tombol ubah tidak aktif",
+      "test_id": "IFT-MDM-S02-09"
+    },
+    {
+      "function_id": "MDM-S02",
+      "kind": "Hak akses",
+      "step": "Login sebagai SH",
+      "expected": "Hanya bisa melihat, tombol ubah tidak aktif",
+      "test_id": "IFT-MDM-S02-10"
+    },
+    {
+      "function_id": "MDM-S03",
+      "kind": "Tampil",
+      "step": "Buka Input Alasan Downtime sebagai TL",
+      "expected": "Layar tampil sesuai Screen Image, data terisi",
+      "test_id": "IFT-MDM-S03-01"
+    },
+    {
+      "function_id": "MDM-S03",
+      "kind": "Validasi",
+      "step": "Kosongkan atau isi salah field Kategori 4M lalu simpan",
+      "expected": "Muncul pesan validasi, data tidak tersimpan",
+      "test_id": "IFT-MDM-S03-02"
+    },
+    {
+      "function_id": "MDM-S03",
+      "kind": "Validasi",
+      "step": "Kosongkan atau isi salah field Alasan lalu simpan",
+      "expected": "Muncul pesan validasi, data tidak tersimpan",
+      "test_id": "IFT-MDM-S03-03"
+    },
+    {
+      "function_id": "MDM-S03",
+      "kind": "Validasi",
+      "step": "Kosongkan atau isi salah field Catatan lalu simpan",
+      "expected": "Muncul pesan validasi, data tidak tersimpan",
+      "test_id": "IFT-MDM-S03-04"
+    },
+    {
+      "function_id": "MDM-S03",
+      "kind": "Validasi",
+      "step": "Kosongkan atau isi salah field Perlu perbaikan lalu simpan",
+      "expected": "Muncul pesan validasi, data tidak tersimpan",
+      "test_id": "IFT-MDM-S03-05"
+    },
+    {
+      "function_id": "MDM-S03",
+      "kind": "Tombol",
+      "step": "Klik Simpan",
+      "expected": "Aksi Simpan berjalan sesuai Function Outline",
+      "test_id": "IFT-MDM-S03-06"
+    },
+    {
+      "function_id": "MDM-S03",
+      "kind": "Tombol",
+      "step": "Klik Batal",
+      "expected": "Aksi Batal berjalan sesuai Function Outline",
+      "test_id": "IFT-MDM-S03-07"
+    },
+    {
+      "function_id": "MDM-S03",
+      "kind": "Hak akses",
+      "step": "Login sebagai Admin IT",
+      "expected": "Hanya bisa melihat, tombol ubah tidak aktif",
+      "test_id": "IFT-MDM-S03-08"
+    },
+    {
+      "function_id": "MDM-S03",
+      "kind": "Hak akses",
+      "step": "Login sebagai GL",
+      "expected": "Hanya bisa melihat, tombol ubah tidak aktif",
+      "test_id": "IFT-MDM-S03-09"
+    },
+    {
+      "function_id": "MDM-S03",
+      "kind": "Hak akses",
+      "step": "Login sebagai Maintenance",
+      "expected": "Hanya bisa melihat, tombol ubah tidak aktif",
+      "test_id": "IFT-MDM-S03-10"
+    },
+    {
+      "function_id": "MDM-S03",
+      "kind": "Hak akses",
+      "step": "Login sebagai SH",
+      "expected": "Hanya bisa melihat, tombol ubah tidak aktif",
+      "test_id": "IFT-MDM-S03-11"
+    },
+    {
+      "function_id": "MDM-S04",
+      "kind": "Tampil",
+      "step": "Buka Rencana Produksi per Shift sebagai GL",
+      "expected": "Layar tampil sesuai Screen Image, data terisi",
+      "test_id": "IFT-MDM-S04-01"
+    },
+    {
+      "function_id": "MDM-S04",
+      "kind": "Validasi",
+      "step": "Kosongkan atau isi salah field Tanggal lalu simpan",
+      "expected": "Muncul pesan validasi, data tidak tersimpan",
+      "test_id": "IFT-MDM-S04-02"
+    },
+    {
+      "function_id": "MDM-S04",
+      "kind": "Validasi",
+      "step": "Kosongkan atau isi salah field Shift lalu simpan",
+      "expected": "Muncul pesan validasi, data tidak tersimpan",
+      "test_id": "IFT-MDM-S04-03"
+    },
+    {
+      "function_id": "MDM-S04",
+      "kind": "Validasi",
+      "step": "Kosongkan atau isi salah field Jam kerja terencana (menit) lalu simpan",
+      "expected": "Muncul pesan validasi, data tidak tersimpan",
+      "test_id": "IFT-MDM-S04-04"
+    },
+    {
+      "function_id": "MDM-S04",
+      "kind": "Validasi",
+      "step": "Kosongkan atau isi salah field Istirahat terencana (menit) lalu simpan",
+      "expected": "Muncul pesan validasi, data tidak tersimpan",
+      "test_id": "IFT-MDM-S04-05"
+    },
+    {
+      "function_id": "MDM-S04",
+      "kind": "Validasi",
+      "step": "Kosongkan atau isi salah field Target unit lalu simpan",
+      "expected": "Muncul pesan validasi, data tidak tersimpan",
+      "test_id": "IFT-MDM-S04-06"
+    },
+    {
+      "function_id": "MDM-S04",
+      "kind": "Tombol",
+      "step": "Klik Simpan",
+      "expected": "Aksi Simpan berjalan sesuai Function Outline",
+      "test_id": "IFT-MDM-S04-07"
+    },
+    {
+      "function_id": "MDM-S04",
+      "kind": "Tombol",
+      "step": "Klik Copy dari hari sebelumnya",
+      "expected": "Aksi Copy dari hari sebelumnya berjalan sesuai Function Outline",
+      "test_id": "IFT-MDM-S04-08"
+    },
+    {
+      "function_id": "MDM-S04",
+      "kind": "Hak akses",
+      "step": "Login sebagai Admin IT",
+      "expected": "Hanya bisa melihat, tombol ubah tidak aktif",
+      "test_id": "IFT-MDM-S04-09"
+    },
+    {
+      "function_id": "MDM-S04",
+      "kind": "Hak akses",
+      "step": "Login sebagai TL",
+      "expected": "Hanya bisa melihat, tombol ubah tidak aktif",
+      "test_id": "IFT-MDM-S04-10"
+    },
+    {
+      "function_id": "MDM-S04",
+      "kind": "Hak akses",
+      "step": "Login sebagai Maintenance lalu buka layar",
+      "expected": "Akses ditolak",
+      "test_id": "IFT-MDM-S04-11"
+    },
+    {
+      "function_id": "MDM-S04",
+      "kind": "Hak akses",
+      "step": "Login sebagai SH",
+      "expected": "Hanya bisa melihat, tombol ubah tidak aktif",
+      "test_id": "IFT-MDM-S04-12"
+    },
+    {
+      "function_id": "MDM-S05",
+      "kind": "Tampil",
+      "step": "Buka Tiket Perbaikan sebagai Maintenance",
+      "expected": "Layar tampil sesuai Screen Image, data terisi",
+      "test_id": "IFT-MDM-S05-01"
+    },
+    {
+      "function_id": "MDM-S05",
+      "kind": "Filter",
+      "step": "Isi filter Status lalu cari",
+      "expected": "Hanya data yang cocok dengan Status yang tampil",
+      "test_id": "IFT-MDM-S05-02"
+    },
+    {
+      "function_id": "MDM-S05",
+      "kind": "Filter",
+      "step": "Isi filter Mesin lalu cari",
+      "expected": "Hanya data yang cocok dengan Mesin yang tampil",
+      "test_id": "IFT-MDM-S05-03"
+    },
+    {
+      "function_id": "MDM-S05",
+      "kind": "Tombol",
+      "step": "Klik Terima",
+      "expected": "Aksi Terima berjalan sesuai Function Outline",
+      "test_id": "IFT-MDM-S05-04"
+    },
+    {
+      "function_id": "MDM-S05",
+      "kind": "Tombol",
+      "step": "Klik Tutup tiket",
+      "expected": "Aksi Tutup tiket berjalan sesuai Function Outline",
+      "test_id": "IFT-MDM-S05-05"
+    },
+    {
+      "function_id": "MDM-S05",
+      "kind": "Hak akses",
+      "step": "Login sebagai Admin IT",
+      "expected": "Hanya bisa melihat, tombol ubah tidak aktif",
+      "test_id": "IFT-MDM-S05-06"
+    },
+    {
+      "function_id": "MDM-S05",
+      "kind": "Hak akses",
+      "step": "Login sebagai GL",
+      "expected": "Hanya bisa melihat, tombol ubah tidak aktif",
+      "test_id": "IFT-MDM-S05-07"
+    },
+    {
+      "function_id": "MDM-S05",
+      "kind": "Hak akses",
+      "step": "Login sebagai TL",
+      "expected": "Hanya bisa melihat, tombol ubah tidak aktif",
+      "test_id": "IFT-MDM-S05-08"
+    },
+    {
+      "function_id": "MDM-S05",
+      "kind": "Hak akses",
+      "step": "Login sebagai SH",
+      "expected": "Hanya bisa melihat, tombol ubah tidak aktif",
+      "test_id": "IFT-MDM-S05-09"
+    },
+    {
+      "function_id": "MDM-S06",
+      "kind": "Tampil",
+      "step": "Buka Master Alasan Downtime sebagai Admin IT",
+      "expected": "Layar tampil sesuai Screen Image, data terisi",
+      "test_id": "IFT-MDM-S06-01"
+    },
+    {
+      "function_id": "MDM-S06",
+      "kind": "Filter",
+      "step": "Isi filter Kategori 4M lalu cari",
+      "expected": "Hanya data yang cocok dengan Kategori 4M yang tampil",
+      "test_id": "IFT-MDM-S06-02"
+    },
+    {
+      "function_id": "MDM-S06",
+      "kind": "Tombol",
+      "step": "Klik Search",
+      "expected": "Aksi Search berjalan sesuai Function Outline",
+      "test_id": "IFT-MDM-S06-03"
+    },
+    {
+      "function_id": "MDM-S06",
+      "kind": "Tombol",
+      "step": "Klik Add",
+      "expected": "Aksi Add berjalan sesuai Function Outline",
+      "test_id": "IFT-MDM-S06-04"
+    },
+    {
+      "function_id": "MDM-S06",
+      "kind": "Tombol",
+      "step": "Klik Edit",
+      "expected": "Aksi Edit berjalan sesuai Function Outline",
+      "test_id": "IFT-MDM-S06-05"
+    },
+    {
+      "function_id": "MDM-S06",
+      "kind": "Tombol",
+      "step": "Klik Nonaktifkan",
+      "expected": "Aksi Nonaktifkan berjalan sesuai Function Outline",
+      "test_id": "IFT-MDM-S06-06"
+    },
+    {
+      "function_id": "MDM-S06",
+      "kind": "Hak akses",
+      "step": "Login sebagai GL",
+      "expected": "Hanya bisa melihat, tombol ubah tidak aktif",
+      "test_id": "IFT-MDM-S06-07"
+    },
+    {
+      "function_id": "MDM-S06",
+      "kind": "Hak akses",
+      "step": "Login sebagai TL lalu buka layar",
+      "expected": "Akses ditolak",
+      "test_id": "IFT-MDM-S06-08"
+    },
+    {
+      "function_id": "MDM-S06",
+      "kind": "Hak akses",
+      "step": "Login sebagai Maintenance lalu buka layar",
+      "expected": "Akses ditolak",
+      "test_id": "IFT-MDM-S06-09"
+    },
+    {
+      "function_id": "MDM-S06",
+      "kind": "Hak akses",
+      "step": "Login sebagai SH lalu buka layar",
+      "expected": "Akses ditolak",
+      "test_id": "IFT-MDM-S06-10"
+    },
+    {
+      "function_id": "MDM-B01",
+      "kind": "Trigger",
+      "step": "Jalankan sesuai trigger (Setiap 5 detik)",
+      "expected": "Batch berjalan dan tercatat di log",
+      "test_id": "IFT-MDM-B01-01"
+    },
+    {
+      "function_id": "MDM-B01",
+      "kind": "Normal",
+      "step": "Jalankan dengan data input normal",
+      "expected": "Output terbentuk sesuai Function Outline",
+      "test_id": "IFT-MDM-B01-02"
+    },
+    {
+      "function_id": "MDM-B01",
+      "kind": "Data kosong",
+      "step": "Jalankan tanpa data input",
+      "expected": "Batch selesai tanpa error, output kosong",
+      "test_id": "IFT-MDM-B01-03"
+    },
+    {
+      "function_id": "MDM-B01",
+      "kind": "Gagal interface",
+      "step": "Putuskan sistem tujuan atau sumber",
+      "expected": "Error tercatat, ada retry atau notifikasi",
+      "test_id": "IFT-MDM-B01-04"
+    },
+    {
+      "function_id": "MDM-B01",
+      "kind": "Ulang",
+      "step": "Jalankan dua kali untuk periode yang sama",
+      "expected": "Tidak ada data ganda",
+      "test_id": "IFT-MDM-B01-05"
+    },
+    {
+      "function_id": "MDM-B01",
+      "kind": "Batas data",
+      "step": "Putuskan koneksi OPC UA 30 detik lalu sambungkan lagi",
+      "expected": "Batch melanjutkan baca tanpa restart manual; data selama putus ditandai hilang (bukan nol)",
+      "test_id": "IFT-MDM-B01-06"
+    },
+    {
+      "function_id": "MDM-B01",
+      "kind": "Keamanan",
+      "step": "Periksa hak akses akun OPC UA yang dipakai Node-RED",
+      "expected": "Akun hanya bisa membaca tag; tidak ada operasi tulis ke PLC",
+      "test_id": "IFT-MDM-B01-07"
+    },
+    {
+      "function_id": "MDM-B02",
+      "kind": "Trigger",
+      "step": "Jalankan sesuai trigger (Setiap 1 menit)",
+      "expected": "Batch berjalan dan tercatat di log",
+      "test_id": "IFT-MDM-B02-01"
+    },
+    {
+      "function_id": "MDM-B02",
+      "kind": "Normal",
+      "step": "Jalankan dengan data input normal",
+      "expected": "Output terbentuk sesuai Function Outline",
+      "test_id": "IFT-MDM-B02-02"
+    },
+    {
+      "function_id": "MDM-B02",
+      "kind": "Data kosong",
+      "step": "Jalankan tanpa data input",
+      "expected": "Batch selesai tanpa error, output kosong",
+      "test_id": "IFT-MDM-B02-03"
+    },
+    {
+      "function_id": "MDM-B02",
+      "kind": "Gagal interface",
+      "step": "Putuskan sistem tujuan atau sumber",
+      "expected": "Error tercatat, ada retry atau notifikasi",
+      "test_id": "IFT-MDM-B02-04"
+    },
+    {
+      "function_id": "MDM-B02",
+      "kind": "Ulang",
+      "step": "Jalankan dua kali untuk periode yang sama",
+      "expected": "Tidak ada data ganda",
+      "test_id": "IFT-MDM-B02-05"
+    },
+    {
+      "function_id": "MDM-B02",
+      "kind": "Batas data",
+      "step": "Mesin berhenti 4:55 lalu 5:00 lalu 5:10 menit",
+      "expected": "Notifikasi hanya untuk 5:10 (aturan tepat 5:00 menunggu jawaban Q3)",
+      "test_id": "IFT-MDM-B02-06"
+    },
+    {
+      "function_id": "MDM-B02",
+      "kind": "Data ganda",
+      "step": "Mesin tetap berhenti 30 menit",
+      "expected": "Hanya satu event dan satu notifikasi per kejadian",
+      "test_id": "IFT-MDM-B02-07"
+    },
+    {
+      "function_id": "MDM-B03",
+      "kind": "Trigger",
+      "step": "Jalankan sesuai trigger (Akhir tiap shift)",
+      "expected": "Batch berjalan dan tercatat di log",
+      "test_id": "IFT-MDM-B03-01"
+    },
+    {
+      "function_id": "MDM-B03",
+      "kind": "Normal",
+      "step": "Jalankan dengan data input normal",
+      "expected": "Output terbentuk sesuai Function Outline",
+      "test_id": "IFT-MDM-B03-02"
+    },
+    {
+      "function_id": "MDM-B03",
+      "kind": "Data kosong",
+      "step": "Jalankan tanpa data input",
+      "expected": "Batch selesai tanpa error, output kosong",
+      "test_id": "IFT-MDM-B03-03"
+    },
+    {
+      "function_id": "MDM-B03",
+      "kind": "Gagal interface",
+      "step": "Putuskan sistem tujuan atau sumber",
+      "expected": "Error tercatat, ada retry atau notifikasi",
+      "test_id": "IFT-MDM-B03-04"
+    },
+    {
+      "function_id": "MDM-B03",
+      "kind": "Ulang",
+      "step": "Jalankan dua kali untuk periode yang sama",
+      "expected": "Tidak ada data ganda",
+      "test_id": "IFT-MDM-B03-05"
+    },
+    {
+      "function_id": "MDM-B03",
+      "kind": "Batas data",
+      "step": "Hitung OEE untuk shift dengan jam kerja terencana 0",
+      "expected": "Tidak terjadi pembagian nol; OEE ditandai tidak dihitung",
+      "test_id": "IFT-MDM-B03-06"
+    },
+    {
+      "function_id": "MDM-B03",
+      "kind": "Batas data",
+      "step": "Downtime yang melewati pergantian shift",
+      "expected": "Durasi terbagi benar ke dua shift",
+      "test_id": "IFT-MDM-B03-07"
+    },
+    {
+      "function_id": "MDM-B04",
+      "kind": "Trigger",
+      "step": "Jalankan sesuai trigger (Harian 23:00)",
+      "expected": "Batch berjalan dan tercatat di log",
+      "test_id": "IFT-MDM-B04-01"
+    },
+    {
+      "function_id": "MDM-B04",
+      "kind": "Normal",
+      "step": "Jalankan dengan data input normal",
+      "expected": "Output terbentuk sesuai Function Outline",
+      "test_id": "IFT-MDM-B04-02"
+    },
+    {
+      "function_id": "MDM-B04",
+      "kind": "Data kosong",
+      "step": "Jalankan tanpa data input",
+      "expected": "Batch selesai tanpa error, output kosong",
+      "test_id": "IFT-MDM-B04-03"
+    },
+    {
+      "function_id": "MDM-B04",
+      "kind": "Gagal interface",
+      "step": "Putuskan sistem tujuan atau sumber",
+      "expected": "Error tercatat, ada retry atau notifikasi",
+      "test_id": "IFT-MDM-B04-04"
+    },
+    {
+      "function_id": "MDM-B04",
+      "kind": "Ulang",
+      "step": "Jalankan dua kali untuk periode yang sama",
+      "expected": "Tidak ada data ganda",
+      "test_id": "IFT-MDM-B04-05"
+    },
+    {
+      "function_id": "MDM-R01",
+      "kind": "Normal",
+      "step": "Unduh Laporan Downtime Harian dengan data",
+      "expected": "File terbentuk, kolom sesuai Report List",
+      "test_id": "IFT-MDM-R01-01"
+    },
+    {
+      "function_id": "MDM-R01",
+      "kind": "Data kosong",
+      "step": "Unduh Laporan Downtime Harian tanpa data",
+      "expected": "File terbentuk dengan keterangan tidak ada data",
+      "test_id": "IFT-MDM-R01-02"
+    },
+    {
+      "function_id": "MDM-R01",
+      "kind": "Hak akses",
+      "step": "Unduh sebagai peran tanpa akses",
+      "expected": "Akses ditolak",
+      "test_id": "IFT-MDM-R01-03"
+    },
+    {
+      "function_id": "MDM-R01",
+      "kind": "Rekonsiliasi",
+      "step": "Bandingkan total downtime di laporan dengan dashboard MDM-S01 untuk tanggal yang sama",
+      "expected": "Angka sama",
+      "test_id": "IFT-MDM-R01-04"
+    },
+    {
+      "function_id": "MDM-R01",
+      "kind": "Keamanan",
+      "step": "Isi catatan downtime dengan teks =1+1 lalu unduh laporan",
+      "expected": "Excel tidak mengeksekusi teks sebagai formula",
+      "test_id": "IFT-MDM-R01-05"
+    },
+    {
+      "function_id": "MDM-R01",
+      "kind": "Batas data",
+      "step": "Unduh laporan untuk tanggal dengan downtime lewat tengah malam",
+      "expected": "Downtime tercatat di tanggal yang benar sesuai aturan cut-off",
+      "test_id": "IFT-MDM-R01-06"
+    }
+  ],
+  "target": [
+    {
+      "function_id": "MDM-S01",
+      "fp": 7.2,
+      "target": 8,
+      "actual": 10,
+      "status": "OK"
+    },
+    {
+      "function_id": "MDM-S02",
+      "fp": 6.8,
+      "target": 7,
+      "actual": 10,
+      "status": "OK"
+    },
+    {
+      "function_id": "MDM-S03",
+      "fp": 5.8,
+      "target": 6,
+      "actual": 11,
+      "status": "OK"
+    },
+    {
+      "function_id": "MDM-S04",
+      "fp": 5.2,
+      "target": 6,
+      "actual": 12,
+      "status": "OK"
+    },
+    {
+      "function_id": "MDM-S05",
+      "fp": 6.2,
+      "target": 7,
+      "actual": 9,
+      "status": "OK"
+    },
+    {
+      "function_id": "MDM-S06",
+      "fp": 6.2,
+      "target": 7,
+      "actual": 10,
+      "status": "OK"
+    },
+    {
+      "function_id": "MDM-B01",
+      "fp": 6.0,
+      "target": 6,
+      "actual": 7,
+      "status": "OK"
+    },
+    {
+      "function_id": "MDM-B02",
+      "fp": 5.5,
+      "target": 6,
+      "actual": 7,
+      "status": "OK"
+    },
+    {
+      "function_id": "MDM-B03",
+      "fp": 6.0,
+      "target": 6,
+      "actual": 7,
+      "status": "OK"
+    },
+    {
+      "function_id": "MDM-B04",
+      "fp": 5.0,
+      "target": 5,
+      "actual": 5,
+      "status": "OK"
+    },
+    {
+      "function_id": "MDM-R01",
+      "fp": 5.3,
+      "target": 6,
+      "actual": 6,
+      "status": "OK"
+    }
+  ],
+  "bct": [
+    {
+      "test_id": "BCT-01",
+      "scenario": "Mesin berhenti lebih dari 5 menit? = Ya / Perlu perbaikan? = Ya",
+      "steps": "Mulai > Update master mesin dan target cycle time > Set rencana produksi per shift > Ambil status mesin dari OPC UA tiap 5 detik > Mesin berhenti lebih dari 5 menit? > Kirim notifikasi downtime ke TL > Cek mesin di genba > Input alasan downtime (4M) > Perlu perbaikan? > Terima dan tutup tiket perbaikan > Hitung OEE per shift > Review dashboard OEE > Unduh laporan downtime harian > Kirim rekap downtime ke ERP (23:00) > Selesai",
+      "functions": "MDM-S02, MDM-S04, MDM-B01, MDM-B02, MDM-S03, MDM-S05, MDM-B03, MDM-S01, MDM-R01, MDM-B04",
+      "expected": "Data mengalir benar antar fungsi sampai langkah akhir"
+    },
+    {
+      "test_id": "BCT-02",
+      "scenario": "Mesin berhenti lebih dari 5 menit? = Ya / Perlu perbaikan? = Tidak",
+      "steps": "Mulai > Update master mesin dan target cycle time > Set rencana produksi per shift > Ambil status mesin dari OPC UA tiap 5 detik > Mesin berhenti lebih dari 5 menit? > Kirim notifikasi downtime ke TL > Cek mesin di genba > Input alasan downtime (4M) > Perlu perbaikan? > Hitung OEE per shift > Review dashboard OEE > Unduh laporan downtime harian > Kirim rekap downtime ke ERP (23:00) > Selesai",
+      "functions": "MDM-S02, MDM-S04, MDM-B01, MDM-B02, MDM-S03, MDM-B03, MDM-S01, MDM-R01, MDM-B04",
+      "expected": "Data mengalir benar antar fungsi sampai langkah akhir"
+    },
+    {
+      "test_id": "BCT-03",
+      "scenario": "Mesin berhenti lebih dari 5 menit? = Tidak",
+      "steps": "Mulai > Update master mesin dan target cycle time > Set rencana produksi per shift > Ambil status mesin dari OPC UA tiap 5 detik > Mesin berhenti lebih dari 5 menit? > Hitung OEE per shift > Review dashboard OEE > Unduh laporan downtime harian > Kirim rekap downtime ke ERP (23:00) > Selesai",
+      "functions": "MDM-S02, MDM-S04, MDM-B01, MDM-B03, MDM-S01, MDM-R01, MDM-B04",
+      "expected": "Data mengalir benar antar fungsi sampai langkah akhir"
+    }
+  ],
+  "ut": [
+    {
+      "test_id": "UT-01",
+      "scenario": "Mesin berhenti lebih dari 5 menit? = Ya / Perlu perbaikan? = Ya",
+      "users": "Group Leader, Maintenance, Team Leader",
+      "acceptance": "Proses bisnis selesai tanpa bantuan manual tambahan; hasil diterima user"
+    },
+    {
+      "test_id": "UT-02",
+      "scenario": "Mesin berhenti lebih dari 5 menit? = Ya / Perlu perbaikan? = Tidak",
+      "users": "Group Leader, Team Leader",
+      "acceptance": "Proses bisnis selesai tanpa bantuan manual tambahan; hasil diterima user"
+    },
+    {
+      "test_id": "UT-03",
+      "scenario": "Mesin berhenti lebih dari 5 menit? = Tidak",
+      "users": "Group Leader",
+      "acceptance": "Proses bisnis selesai tanpa bantuan manual tambahan; hasil diterima user"
+    }
+  ],
+  "nbct": [
+    {
+      "test_id": "NBCT-01",
+      "category": "Response time",
+      "check": "Dashboard tampil",
+      "target": "Kurang dari 3 detik (normal), kurang dari 5 detik (peak)"
+    },
+    {
+      "test_id": "NBCT-02",
+      "category": "Latency data",
+      "check": "Data mesin sampai ke dashboard",
+      "target": "Maksimal 10 detik"
+    },
+    {
+      "test_id": "NBCT-03",
+      "category": "Batch",
+      "check": "Hitung OEE per shift",
+      "target": "Selesai kurang dari 5 menit"
+    },
+    {
+      "test_id": "NBCT-04",
+      "category": "Availability",
+      "check": "Jam operasi",
+      "target": "24 jam, 3 shift"
+    },
+    {
+      "test_id": "NBCT-05",
+      "category": "Kapasitas",
+      "check": "Jumlah mesin",
+      "target": "50 mesin, siap 200 mesin"
+    },
+    {
+      "test_id": "NBCT-06",
+      "category": "Retensi",
+      "check": "Penyimpanan data",
+      "target": "2 tahun"
+    },
+    {
+      "test_id": "NBCT-07",
+      "category": "Keamanan",
+      "check": "Akses",
+      "target": "SSO dan role access matrix; sistem tidak menulis ke PLC"
+    }
+  ]
+}

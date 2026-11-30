@@ -1,0 +1,10 @@
+function_id,kind,step,expected
+MDM-B01,Batas data,Putuskan koneksi OPC UA 30 detik lalu sambungkan lagi,Batch melanjutkan baca tanpa restart manual; data selama putus ditandai hilang (bukan nol)
+MDM-B01,Keamanan,Periksa hak akses akun OPC UA yang dipakai Node-RED,Akun hanya bisa membaca tag; tidak ada operasi tulis ke PLC
+MDM-B02,Batas data,Mesin berhenti 4:55 lalu 5:00 lalu 5:10 menit,Notifikasi hanya untuk 5:10 (aturan tepat 5:00 menunggu jawaban Q3)
+MDM-B02,Data ganda,Mesin tetap berhenti 30 menit,Hanya satu event dan satu notifikasi per kejadian
+MDM-B03,Batas data,Hitung OEE untuk shift dengan jam kerja terencana 0,Tidak terjadi pembagian nol; OEE ditandai tidak dihitung
+MDM-B03,Batas data,Downtime yang melewati pergantian shift,Durasi terbagi benar ke dua shift
+MDM-R01,Rekonsiliasi,Bandingkan total downtime di laporan dengan dashboard MDM-S01 untuk tanggal yang sama,Angka sama
+MDM-R01,Keamanan,Isi catatan downtime dengan teks =1+1 lalu unduh laporan,Excel tidak mengeksekusi teks sebagai formula
+MDM-R01,Batas data,Unduh laporan untuk tanggal dengan downtime lewat tengah malam,Downtime tercatat di tanggal yang benar sesuai aturan cut-off
