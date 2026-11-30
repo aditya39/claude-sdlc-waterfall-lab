@@ -1,0 +1,62 @@
+{
+  "project": {"code": "TCR", "name": "Tool Calibration Reminder (CONTOH SKEMA)", "block": "QA Lab", "phase": "UR", "version": "0.1 (draf AI, belum direview)", "created": "2026-01-01", "created_by": "Claude (draf)", "approval_chain": ["SH", "DpH", "DH"]},
+  "bpf": {
+    "lanes": [
+      {"id": "QA", "name": "Staf QA", "pic": "QA Lab"},
+      {"id": "SYS", "name": "Sistem TCR", "pic": "Tim IT"}
+    ],
+    "timings": ["D-7", "D"],
+    "steps": [
+      {"id": "1.1", "lane": "QA", "timing": "D-7", "kind": "start", "label": "Mulai"},
+      {"id": "2.1", "lane": "SYS", "timing": "D-7", "kind": "system", "label": "Kirim pengingat kalibrasi", "function_id": "TCR-B01"},
+      {"id": "1.2", "lane": "QA", "timing": "D", "kind": "manual", "label": "Kalibrasi alat"},
+      {"id": "1.3", "lane": "QA", "timing": "D", "kind": "decision", "label": "Lulus kalibrasi?"},
+      {"id": "1.4", "lane": "QA", "timing": "D", "kind": "system", "label": "Input hasil kalibrasi", "function_id": "TCR-S01"},
+      {"id": "9.9", "lane": "QA", "timing": "D", "kind": "end", "label": "Selesai"}
+    ],
+    "flows": [["1.1", "2.1", ""], ["2.1", "1.2", ""], ["1.2", "1.3", ""], ["1.3", "1.4", "Ya"], ["1.3", "1.2", "Tidak"], ["1.4", "9.9", ""]]
+  },
+  "functions": [
+    {"id": "TCR-S01", "name": "Input Hasil Kalibrasi", "type": "Screen", "actor": "Staf QA", "priority": "High", "summary": "Mencatat tanggal dan hasil kalibrasi alat"},
+    {"id": "TCR-S02", "name": "Master Alat Ukur", "type": "Screen", "actor": "Admin", "priority": "Medium", "summary": "Mengelola data alat ukur dan interval kalibrasi"},
+    {"id": "TCR-B01", "name": "Pengingat Kalibrasi", "type": "Batch", "actor": "Sistem", "priority": "High", "summary": "Mengirim email untuk alat yang jatuh tempo 7 hari lagi"},
+    {"id": "TCR-R01", "name": "Laporan Status Kalibrasi", "type": "Report", "actor": "SH QA", "priority": "Low", "summary": "Excel status kalibrasi semua alat"}
+  ],
+  "outlines": [
+    {"function_id": "TCR-S01", "objective": "Hasil kalibrasi tercatat", "timing": "Setelah kalibrasi", "operation_flow": "Staf memilih alat, mengisi hasil, simpan", "items": ["Pilih alat", "Tanggal", "Hasil", "Simpan"]},
+    {"function_id": "TCR-S02", "objective": "Data alat selalu benar", "timing": "Saat ada alat baru", "operation_flow": "Admin menambah atau mengubah alat", "items": ["Search", "Add", "Edit", "Delete"]},
+    {"function_id": "TCR-B01", "objective": "Tidak ada alat lewat jadwal", "timing": "Harian 07:00", "operation_flow": "Batch mencari alat jatuh tempo lalu mengirim email", "items": ["Input: m_tool", "Output: email", "Trigger: cron 07:00"]},
+    {"function_id": "TCR-R01", "objective": "SH memantau kepatuhan kalibrasi", "timing": "Bulanan", "operation_flow": "SH mengunduh Excel", "items": ["Kolom: alat, jatuh tempo, status"]}
+  ],
+  "data": {
+    "tables": [
+      {"name": "m_tool", "kind": "master", "description": "Alat ukur", "maintained_by": ["TCR-S02"], "columns": ["tool_code PK", "tool_name", "interval_days"]},
+      {"name": "t_calibration", "kind": "transaction", "description": "Hasil kalibrasi", "maintained_by": ["TCR-S01"], "columns": ["cal_id PK", "tool_code FK", "cal_date", "result"]}
+    ],
+    "relations": [["m_tool", "t_calibration", "dikalibrasi"]]
+  },
+  "systems": [
+    {"name": "TCR", "scope": "New", "description": "Sistem yang dibangun"},
+    {"name": "Email", "scope": "Local", "description": "Server email"}
+  ],
+  "interfaces": [
+    {"id": "IF-01", "name": "Email Pengingat", "description": "Kirim email pengingat", "related_system": "Email", "direction": "OUT", "type": "SMTP", "frequency": "Harian", "timing": "07:00", "tool": "Cron", "volume": "Sekitar 10 email", "function_id": "TCR-B01"}
+  ],
+  "reports": [
+    {"function_id": "TCR-R01", "name": "Laporan Status Kalibrasi", "format": "Excel", "user": "SH QA", "frequency": "Bulanan", "trigger": "Menu laporan"}
+  ],
+  "roles": {
+    "roles": ["Admin", "Staf QA", "SH QA"],
+    "matrix": {
+      "TCR-S01": {"Admin": "V", "Staf QA": "CRU", "SH QA": "V"},
+      "TCR-S02": {"Admin": "CRUD", "Staf QA": "V", "SH QA": "V"},
+      "TCR-R01": {"Admin": "V", "Staf QA": "V", "SH QA": "V"}
+    }
+  },
+  "nfr": [
+    {"category": "Response time", "requirement": "Layar input", "target": "Kurang dari 3 detik"}
+  ],
+  "questions": [
+    {"id": "Q1", "question": "Siapa yang menerima email jika staf QA cuti?", "related": "TCR-B01"}
+  ]
+}
