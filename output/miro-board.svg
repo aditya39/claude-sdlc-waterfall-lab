@@ -1,0 +1,179 @@
+<svg>
+<text id="ttl" x="0" y="80" font-family="noto_sans" font-size="67" font-weight="bold" fill="#1a1a1a">UR Pack: Machine Downtime Monitoring (DEMO FIKTIF)</text>
+
+<textArea id="sub" x="0" y="140" width="4000" font-family="noto_sans" font-size="33" fill="#595959">Fase UR | Block Line Assembly A | Versi 0.1 (draf AI, belum direview) | Approval: SH sampai DpH sampai DH. Semua data fiktif.</textArea>
+
+<g id="f01" transform="translate(0,300)" data-frame="01 Business Process Flow">
+<rect data-type="frame" x="0" y="0" width="4400" height="2400" fill="#ffffff" data-title="01 Business Process Flow" />
+<textArea id="f01_d" x="64" y="64" width="4272" font-family="noto_sans" font-size="33" fill="#595959"><b>BPF swimlane.</b> Kuning = proses sistem dengan Function ID, abu = manual, biru = keputusan. [D-1]/[D] = timing.</textArea>
+<foreignObject id="bpf" x="64" y="200" width="1600" height="900" data-type="diagram" data-title="BPF MDM">
+flowchart LR
+    classDef sys fill:#FFE86D,stroke:#CBB333,color:#574900
+    classDef man fill:#DDDDD8,stroke:#A8A8A0,color:#434339
+    classDef dec fill:#9CE6FF,stroke:#4FB1D3,color:#1C4657
+    classDef term fill:#B3E65F,stroke:#84AC43,color:#2F440B
+    subgraph GL [&quot;Group Leader (PIC: GL Line A)&quot;]
+        n1_1([&quot;Mulai&quot;]):::term
+        n1_2[&quot;MDM-S02&lt;br/&gt;[D-1] Update master mesin dan target cycle time&quot;]:::sys
+        n1_3[&quot;MDM-S04&lt;br/&gt;[D-1] Set rencana produksi per shift&quot;]:::sys
+        n1_4[&quot;MDM-S01&lt;br/&gt;[D] Review dashboard OEE&quot;]:::sys
+        n1_5[&quot;MDM-R01&lt;br/&gt;[D] Unduh laporan downtime harian&quot;]:::sys
+    end
+    subgraph TL [&quot;Team Leader (PIC: TL Line A)&quot;]
+        n3_1[&quot;Manual&lt;br/&gt;[D] Cek mesin di genba&quot;]:::man
+        n3_2[&quot;MDM-S03&lt;br/&gt;[D] Input alasan downtime (4M)&quot;]:::sys
+        n3_3{{&quot;Perlu perbaikan?&quot;}}:::dec
+    end
+    subgraph SYS [&quot;Sistem MDM (PIC: Tim IT)&quot;]
+        n2_1[&quot;MDM-B01&lt;br/&gt;[D] Ambil status mesin dari OPC UA tiap 5 detik&quot;]:::sys
+        n2_2{{&quot;Mesin berhenti lebih dari 5 menit?&quot;}}:::dec
+        n2_3[&quot;MDM-B02&lt;br/&gt;[D] Kirim notifikasi downtime ke TL&quot;]:::sys
+        n2_4[&quot;MDM-B03&lt;br/&gt;[D] Hitung OEE per shift&quot;]:::sys
+        n2_5[&quot;MDM-B04&lt;br/&gt;[D] Kirim rekap downtime ke ERP (23:00)&quot;]:::sys
+        n9_9([&quot;Selesai&quot;]):::term
+    end
+    subgraph MT [&quot;Maintenance (PIC: Maintenance Section)&quot;]
+        n4_1[&quot;MDM-S05&lt;br/&gt;[D] Terima dan tutup tiket perbaikan&quot;]:::sys
+    end
+    n1_1 --&gt; n1_2
+    n1_2 --&gt; n1_3
+    n1_3 --&gt; n2_1
+    n2_1 --&gt; n2_2
+    n2_2 --&gt;|Ya| n2_3
+    n2_2 --&gt;|Tidak| n2_4
+    n2_3 --&gt; n3_1
+    n3_1 --&gt; n3_2
+    n3_2 --&gt; n3_3
+    n3_3 --&gt;|Ya| n4_1
+    n3_3 --&gt;|Tidak| n2_4
+    n4_1 --&gt; n2_4
+    n2_4 --&gt; n1_4
+    n1_4 --&gt; n1_5
+    n1_5 --&gt; n2_5
+    n2_5 --&gt; n9_9
+</foreignObject>
+</g>
+
+<g id="f02" transform="translate(0,3020)" data-frame="02 Function List dan 09 Report List">
+<rect data-type="frame" x="0" y="0" width="2600" height="1700" fill="#ffffff" data-title="02 Function List dan 09 Report List" />
+<textArea id="f02_d" x="64" y="64" width="2472" font-family="noto_sans" font-size="33" fill="#595959"><b>Function List.</b> Satu baris = satu Function ID. Report List diambil dari fungsi bertipe Report.</textArea>
+<foreignObject id="fl" x="64" y="200" width="2400" height="800" data-type="table" data-title="Function List"><table><thead><tr><th data-role="title">Function ID</th><th>Nama Fungsi</th><th data-type="select" data-options="Screen:blue, Batch:violet, Report:orange">Tipe</th><th>Pengguna</th><th>Ringkasan</th></tr></thead><tbody><tr><td>MDM-S01</td><td>Dashboard OEE per Line</td><td>Screen</td><td>GL, SH</td><td>Menampilkan status mesin real-time, downtime aktif, dan OEE per shift</td></tr><tr><td>MDM-S02</td><td>Master Mesin dan Line</td><td>Screen</td><td>GL</td><td>Tambah, ubah, hapus data line dan mesin termasuk target cycle time</td></tr><tr><td>MDM-S03</td><td>Input Alasan Downtime</td><td>Screen</td><td>TL</td><td>TL memilih kategori 4M dan alasan downtime, opsional membuat tiket perbaikan</td></tr><tr><td>MDM-S04</td><td>Rencana Produksi per Shift</td><td>Screen</td><td>GL</td><td>Mengisi jam kerja terencana dan target unit per shift sebagai dasar OEE</td></tr><tr><td>MDM-S05</td><td>Tiket Perbaikan</td><td>Screen</td><td>Maintenance</td><td>Melihat, menerima, dan menutup tiket perbaikan mesin</td></tr><tr><td>MDM-S06</td><td>Master Alasan Downtime</td><td>Screen</td><td>Admin IT</td><td>Mengelola daftar kategori 4M dan alasan downtime standar</td></tr><tr><td>MDM-B01</td><td>Ambil Data Mesin OPC UA</td><td>Batch</td><td>Sistem</td><td>Membaca tag status dan counter mesin dari OPC UA Server lewat Node-RED setiap 5 detik</td></tr><tr><td>MDM-B02</td><td>Notifikasi Downtime</td><td>Batch</td><td>Sistem</td><td>Mendeteksi mesin stop lebih dari 5 menit dan mengirim notifikasi ke TL</td></tr><tr><td>MDM-B03</td><td>Hitung OEE per Shift</td><td>Batch</td><td>Sistem</td><td>Menghitung Availability, Performance, Quality, dan OEE di akhir shift</td></tr><tr><td>MDM-B04</td><td>Kirim Rekap Downtime ke ERP</td><td>Batch</td><td>Sistem</td><td>Membuat file CSV rekap downtime harian dan mengirim ke ERP pukul 23:00</td></tr><tr><td>MDM-R01</td><td>Laporan Downtime Harian</td><td>Report</td><td>GL, SH</td><td>Laporan Excel downtime per mesin, kategori 4M, dan durasi</td></tr></tbody></table></foreignObject>
+<foreignObject id="rl" x="64" y="1200" width="2400" height="300" data-type="table" data-title="Report List"><table><thead><tr><th data-role="title">Function ID</th><th>Nama Laporan</th><th>Format</th><th>Pengguna</th><th>Frekuensi</th></tr></thead><tbody><tr><td>MDM-R01</td><td>Laporan Downtime Harian</td><td>Excel</td><td>GL, SH</td><td>Harian</td></tr></tbody></table></foreignObject>
+</g>
+
+<g id="f05" transform="translate(2920,3020)" data-frame="05 System Relation">
+<rect data-type="frame" x="0" y="0" width="2900" height="1700" fill="#ffffff" data-title="05 System Relation" />
+<textArea id="f05_d" x="64" y="64" width="2772" font-family="noto_sans" font-size="33" fill="#595959"><b>System Relation.</b> Kuning = sistem baru, abu = Local, biru = Global. Label panah = Interface ID.</textArea>
+<foreignObject id="sr" x="64" y="200" width="1600" height="900" data-type="diagram" data-title="System Relation">
+flowchart LR
+    classDef new fill:#FFE86D,stroke:#CBB333,color:#574900
+    classDef local fill:#DDDDD8,stroke:#A8A8A0,color:#434339
+    classDef global fill:#A0C4FB,stroke:#6A8BBF,color:#14315E
+    s0[&quot;&lt;b&gt;MDM&lt;/b&gt;&lt;br/&gt;New&quot;]:::new
+    s1[&quot;&lt;b&gt;OPC UA Server&lt;/b&gt;&lt;br/&gt;Local&quot;]:::local
+    s2[&quot;&lt;b&gt;SSO Perusahaan&lt;/b&gt;&lt;br/&gt;Local&quot;]:::local
+    s3[&quot;&lt;b&gt;Notifikasi (Email/Chat)&lt;/b&gt;&lt;br/&gt;Local&quot;]:::local
+    s4[&quot;&lt;b&gt;ERP&lt;/b&gt;&lt;br/&gt;Global&quot;]:::global
+    s1 --&gt;|IF-01 Status Mesin (Setiap 5 detik)| s0
+    s2 --&gt;|IF-02 Login SSO (Saat login)| s0
+    s0 --&gt;|IF-03 Notifikasi Downtime (Per kejadian)| s3
+    s0 --&gt;|IF-04 Rekap Downtime Harian (Harian)| s4
+</foreignObject>
+</g>
+
+<g id="f04" transform="translate(0,5040)" data-frame="04 Data">
+<rect data-type="frame" x="0" y="0" width="2600" height="2200" fill="#ffffff" data-title="04 Data" />
+<textArea id="f04_d" x="64" y="64" width="2472" font-family="noto_sans" font-size="33" fill="#595959"><b>Data.</b> Tabel master (m_) dan transaksi (t_) beserta relasinya.</textArea>
+<foreignObject id="erd" x="64" y="200" width="1600" height="900" data-type="diagram" data-title="ERD">
+erDiagram
+    m_line {
+        string line_code PK
+        string line_name
+    }
+    m_machine {
+        string machine_code PK
+        string line_code FK
+        string machine_name
+        string opcua_tag
+        string target_cycle_sec
+    }
+    m_downtime_reason {
+        string reason_code PK
+        string category_4m
+        string reason_name
+        string is_active
+    }
+    t_production_plan {
+        string plan_id PK
+        string line_code FK
+        string plan_date
+        string shift
+        string planned_minutes
+        string target_units
+    }
+    t_machine_status {
+        string status_id PK
+        string machine_code FK
+        string captured_at
+        string status
+        string count_ok
+        string count_ng
+    }
+    t_downtime_event {
+        string event_id PK
+        string machine_code FK
+        string start_at
+        string end_at
+        string reason_code FK
+        string note
+    }
+    t_repair_ticket {
+        string ticket_id PK
+        string event_id FK
+        string status
+        string closed_at
+        string repair_note
+    }
+    t_oee_shift {
+        string oee_id PK
+        string machine_code FK
+        string plan_date
+        string shift
+        string availability
+        string performance
+        string quality
+        string oee
+    }
+    m_line ||--o{ m_machine : &quot;punya&quot;
+    m_line ||--o{ t_production_plan : &quot;direncanakan&quot;
+    m_machine ||--o{ t_machine_status : &quot;dipantau&quot;
+    m_machine ||--o{ t_downtime_event : &quot;mengalami&quot;
+    m_downtime_reason ||--o{ t_downtime_event : &quot;menjelaskan&quot;
+    t_downtime_event ||--o{ t_repair_ticket : &quot;memicu&quot;
+    m_machine ||--o{ t_oee_shift : &quot;diukur&quot;
+</foreignObject>
+</g>
+
+<g id="f05b" transform="translate(2920,5040)" data-frame="05 Interface List">
+<rect data-type="frame" x="0" y="0" width="2900" height="1100" fill="#ffffff" data-title="05 Interface List" />
+<textArea id="f05b_d" x="64" y="64" width="2772" font-family="noto_sans" font-size="33" fill="#595959"><b>Interface List.</b> Format kolom mengikuti template Interface List (IN/OUT, type, timing, tool).</textArea>
+<foreignObject id="ifl" x="64" y="200" width="2700" height="600" data-type="table" data-title="Interface List"><table><thead><tr><th data-role="title">Interface ID</th><th>Nama</th><th>Related System</th><th data-type="select" data-options="IN:cyan, OUT:light_orange">IN/OUT</th><th>Interface Type</th><th>Frekuensi</th><th>Timing</th><th>Scheduler/Tool</th><th>Function ID</th></tr></thead><tbody><tr><td>IF-01</td><td>Status Mesin</td><td>OPC UA Server</td><td>IN</td><td>OPC UA</td><td>Setiap 5 detik</td><td>24 jam</td><td>Node-RED</td><td>MDM-B01</td></tr><tr><td>IF-02</td><td>Login SSO</td><td>SSO Perusahaan</td><td>IN</td><td>API</td><td>Saat login</td><td>Real-time</td><td>-</td><td>MDM-S01</td></tr><tr><td>IF-03</td><td>Notifikasi Downtime</td><td>Notifikasi (Email/Chat)</td><td>OUT</td><td>API</td><td>Per kejadian</td><td>Real-time</td><td>Queue</td><td>MDM-B02</td></tr><tr><td>IF-04</td><td>Rekap Downtime Harian</td><td>ERP</td><td>OUT</td><td>File CSV</td><td>Harian</td><td>23:00</td><td>Cron</td><td>MDM-B04</td></tr></tbody></table></foreignObject>
+</g>
+
+<g id="f99" transform="translate(0,7560)" data-frame="Klarifikasi untuk User">
+<rect data-type="frame" x="0" y="0" width="2600" height="1100" fill="#ffffff" data-title="Klarifikasi untuk User" />
+<textArea id="f99_d" x="64" y="64" width="2472" font-family="noto_sans" font-size="33" fill="#595959"><b>Pertanyaan terbuka.</b> Dibahas dengan user sebelum UR di-approve. Tempel jawaban dengan sticky hijau.</textArea>
+<rect id="q0" data-type="sticky" x="64" y="200" width="350" height="228" data-color="light_yellow" data-content="Q1: Apakah mesin idle karena menunggu part dihitung sebagai downtime?" />
+<rect id="q1" data-type="sticky" x="464" y="210" width="350" height="228" data-color="light_yellow" data-content="Q2: Siapa yang approve jika alasan downtime diubah setelah disimpan?" />
+<rect id="q2" data-type="sticky" x="864" y="200" width="350" height="228" data-color="light_yellow" data-content="Q3: Batas 5 menit sama untuk semua mesin atau per jenis mesin?" />
+<rect id="q3" data-type="sticky" x="64" y="490" width="350" height="228" data-color="light_yellow" data-content="Q4: Data downtime dari checksheet lama perlu dimigrasi?" />
+<rect id="q4" data-type="sticky" x="464" y="480" width="350" height="228" data-color="light_yellow" data-content="Q5: Format CSV dan folder interface ERP sudah ada standarnya?" />
+<rect id="qa" data-type="sticky-stack" x="1300" y="200" width="245" height="193" data-title="Jawaban user" data-color="light_green" data-shape="rectangle" data-content="" />
+</g>
+
+<g id="f98" transform="translate(2920,7560)" data-frame="Go/No-Go Check (otomatis)">
+<rect data-type="frame" x="0" y="0" width="2900" height="1100" fill="#ffffff" data-title="Go/No-Go Check (otomatis)" />
+<textArea id="f98_d" x="64" y="64" width="2772" font-family="noto_sans" font-size="33" fill="#595959"><b>Go/No-Go.</b> Hasil cek konsistensi otomatis. MANUAL = tetap perlu tanda tangan manusia.</textArea>
+<foreignObject id="gng" x="64" y="200" width="2700" height="700" data-type="table" data-title="Go/No-Go Check"><table><thead><tr><th data-role="title">Item</th><th>Grup</th><th data-type="select" data-options="OK:green, NG:red, MANUAL:yellow, BELUM:light_orange">Status</th><th>Catatan</th></tr></thead><tbody><tr><td>Dokumen BPF ada dan punya langkah</td><td>BPF</td><td>OK</td><td>-</td></tr><tr><td>BPF ditandatangani sampai level DH</td><td>BPF</td><td>MANUAL</td><td>-</td></tr><tr><td>PIC tiap lane terdefinisi</td><td>BPF</td><td>OK</td><td>-</td></tr><tr><td>Proses manual dan sistem dibedakan (tiap langkah sistem punya Function ID)</td><td>BPF</td><td>OK</td><td>-</td></tr><tr><td>Alur dan lane valid</td><td>BPF</td><td>OK</td><td>-</td></tr><tr><td>Semua master data punya maintenance screen</td><td>Function</td><td>OK</td><td>-</td></tr><tr><td>Proses sistem di BPF punya Function Outline (dokumen UISS di fase DR)</td><td>Function</td><td>OK</td><td>-</td></tr><tr><td>Setiap Screen punya Screen Image (spesifikasi layar di Function Outline)</td><td>Function</td><td>BELUM</td><td>Screen Image belum dibuat (dikerjakan di Hari 2 dengan /screen-image)</td></tr><tr><td>Approval Matrix dan Role Access Matrix didefinisikan</td><td>Function</td><td>OK</td><td>-</td></tr><tr><td>Function ID di BPF ada di Function List</td><td>Konsistensi</td><td>OK</td><td>-</td></tr><tr><td>Setiap fungsi di Function List muncul di BPF</td><td>Konsistensi</td><td>OK</td><td>-</td></tr><tr><td>Report List sama dengan fungsi bertipe Report</td><td>Konsistensi</td><td>OK</td><td>-</td></tr><tr><td>Interface List merujuk fungsi dan sistem yang ada</td><td>Konsistensi</td><td>OK</td><td>-</td></tr><tr><td>Relasi data merujuk tabel yang ada</td><td>Konsistensi</td><td>OK</td><td>-</td></tr></tbody></table></foreignObject>
+</g>
+</svg>

@@ -1,0 +1,846 @@
+{
+  "project": {
+    "code": "MDM",
+    "name": "Machine Downtime Monitoring (DEMO FIKTIF)",
+    "block": "Line Assembly A",
+    "phase": "UR",
+    "version": "0.1 (draf AI, belum direview)",
+    "created": "2026-12-01",
+    "created_by": "Claude (draf)",
+    "approval_chain": [
+      "SH",
+      "DpH",
+      "DH"
+    ]
+  },
+  "bpf": {
+    "lanes": [
+      {
+        "id": "GL",
+        "name": "Group Leader",
+        "pic": "GL Line A"
+      },
+      {
+        "id": "TL",
+        "name": "Team Leader",
+        "pic": "TL Line A"
+      },
+      {
+        "id": "SYS",
+        "name": "Sistem MDM",
+        "pic": "Tim IT"
+      },
+      {
+        "id": "MT",
+        "name": "Maintenance",
+        "pic": "Maintenance Section"
+      }
+    ],
+    "timings": [
+      "D-1",
+      "D"
+    ],
+    "steps": [
+      {
+        "id": "1.1",
+        "lane": "GL",
+        "timing": "D-1",
+        "kind": "start",
+        "label": "Mulai"
+      },
+      {
+        "id": "1.2",
+        "lane": "GL",
+        "timing": "D-1",
+        "kind": "system",
+        "label": "Update master mesin dan target cycle time",
+        "function_id": "MDM-S02"
+      },
+      {
+        "id": "1.3",
+        "lane": "GL",
+        "timing": "D-1",
+        "kind": "system",
+        "label": "Set rencana produksi per shift",
+        "function_id": "MDM-S04"
+      },
+      {
+        "id": "2.1",
+        "lane": "SYS",
+        "timing": "D",
+        "kind": "system",
+        "label": "Ambil status mesin dari OPC UA tiap 5 detik",
+        "function_id": "MDM-B01"
+      },
+      {
+        "id": "2.2",
+        "lane": "SYS",
+        "timing": "D",
+        "kind": "decision",
+        "label": "Mesin berhenti lebih dari 5 menit?"
+      },
+      {
+        "id": "2.3",
+        "lane": "SYS",
+        "timing": "D",
+        "kind": "system",
+        "label": "Kirim notifikasi downtime ke TL",
+        "function_id": "MDM-B02"
+      },
+      {
+        "id": "3.1",
+        "lane": "TL",
+        "timing": "D",
+        "kind": "manual",
+        "label": "Cek mesin di genba"
+      },
+      {
+        "id": "3.2",
+        "lane": "TL",
+        "timing": "D",
+        "kind": "system",
+        "label": "Input alasan downtime (4M)",
+        "function_id": "MDM-S03"
+      },
+      {
+        "id": "3.3",
+        "lane": "TL",
+        "timing": "D",
+        "kind": "decision",
+        "label": "Perlu perbaikan?"
+      },
+      {
+        "id": "4.1",
+        "lane": "MT",
+        "timing": "D",
+        "kind": "system",
+        "label": "Terima dan tutup tiket perbaikan",
+        "function_id": "MDM-S05"
+      },
+      {
+        "id": "2.4",
+        "lane": "SYS",
+        "timing": "D",
+        "kind": "system",
+        "label": "Hitung OEE per shift",
+        "function_id": "MDM-B03"
+      },
+      {
+        "id": "1.4",
+        "lane": "GL",
+        "timing": "D",
+        "kind": "system",
+        "label": "Review dashboard OEE",
+        "function_id": "MDM-S01"
+      },
+      {
+        "id": "1.5",
+        "lane": "GL",
+        "timing": "D",
+        "kind": "system",
+        "label": "Unduh laporan downtime harian",
+        "function_id": "MDM-R01"
+      },
+      {
+        "id": "2.5",
+        "lane": "SYS",
+        "timing": "D",
+        "kind": "system",
+        "label": "Kirim rekap downtime ke ERP (23:00)",
+        "function_id": "MDM-B04"
+      },
+      {
+        "id": "9.9",
+        "lane": "SYS",
+        "timing": "D",
+        "kind": "end",
+        "label": "Selesai"
+      }
+    ],
+    "flows": [
+      [
+        "1.1",
+        "1.2",
+        ""
+      ],
+      [
+        "1.2",
+        "1.3",
+        ""
+      ],
+      [
+        "1.3",
+        "2.1",
+        ""
+      ],
+      [
+        "2.1",
+        "2.2",
+        ""
+      ],
+      [
+        "2.2",
+        "2.3",
+        "Ya"
+      ],
+      [
+        "2.2",
+        "2.4",
+        "Tidak"
+      ],
+      [
+        "2.3",
+        "3.1",
+        ""
+      ],
+      [
+        "3.1",
+        "3.2",
+        ""
+      ],
+      [
+        "3.2",
+        "3.3",
+        ""
+      ],
+      [
+        "3.3",
+        "4.1",
+        "Ya"
+      ],
+      [
+        "3.3",
+        "2.4",
+        "Tidak"
+      ],
+      [
+        "4.1",
+        "2.4",
+        ""
+      ],
+      [
+        "2.4",
+        "1.4",
+        ""
+      ],
+      [
+        "1.4",
+        "1.5",
+        ""
+      ],
+      [
+        "1.5",
+        "2.5",
+        ""
+      ],
+      [
+        "2.5",
+        "9.9",
+        ""
+      ]
+    ]
+  },
+  "functions": [
+    {
+      "id": "MDM-S01",
+      "name": "Dashboard OEE per Line",
+      "type": "Screen",
+      "actor": "GL, SH",
+      "priority": "High",
+      "summary": "Menampilkan status mesin real-time, downtime aktif, dan OEE per shift"
+    },
+    {
+      "id": "MDM-S02",
+      "name": "Master Mesin dan Line",
+      "type": "Screen",
+      "actor": "GL",
+      "priority": "High",
+      "summary": "Tambah, ubah, hapus data line dan mesin termasuk target cycle time"
+    },
+    {
+      "id": "MDM-S03",
+      "name": "Input Alasan Downtime",
+      "type": "Screen",
+      "actor": "TL",
+      "priority": "High",
+      "summary": "TL memilih kategori 4M dan alasan downtime, opsional membuat tiket perbaikan"
+    },
+    {
+      "id": "MDM-S04",
+      "name": "Rencana Produksi per Shift",
+      "type": "Screen",
+      "actor": "GL",
+      "priority": "Medium",
+      "summary": "Mengisi jam kerja terencana dan target unit per shift sebagai dasar OEE"
+    },
+    {
+      "id": "MDM-S05",
+      "name": "Tiket Perbaikan",
+      "type": "Screen",
+      "actor": "Maintenance",
+      "priority": "Medium",
+      "summary": "Melihat, menerima, dan menutup tiket perbaikan mesin"
+    },
+    {
+      "id": "MDM-S06",
+      "name": "Master Alasan Downtime",
+      "type": "Screen",
+      "actor": "Admin IT",
+      "priority": "Medium",
+      "summary": "Mengelola daftar kategori 4M dan alasan downtime standar"
+    },
+    {
+      "id": "MDM-B01",
+      "name": "Ambil Data Mesin OPC UA",
+      "type": "Batch",
+      "actor": "Sistem",
+      "priority": "High",
+      "summary": "Membaca tag status dan counter mesin dari OPC UA Server lewat Node-RED setiap 5 detik"
+    },
+    {
+      "id": "MDM-B02",
+      "name": "Notifikasi Downtime",
+      "type": "Batch",
+      "actor": "Sistem",
+      "priority": "High",
+      "summary": "Mendeteksi mesin stop lebih dari 5 menit dan mengirim notifikasi ke TL"
+    },
+    {
+      "id": "MDM-B03",
+      "name": "Hitung OEE per Shift",
+      "type": "Batch",
+      "actor": "Sistem",
+      "priority": "High",
+      "summary": "Menghitung Availability, Performance, Quality, dan OEE di akhir shift"
+    },
+    {
+      "id": "MDM-B04",
+      "name": "Kirim Rekap Downtime ke ERP",
+      "type": "Batch",
+      "actor": "Sistem",
+      "priority": "Medium",
+      "summary": "Membuat file CSV rekap downtime harian dan mengirim ke ERP pukul 23:00"
+    },
+    {
+      "id": "MDM-R01",
+      "name": "Laporan Downtime Harian",
+      "type": "Report",
+      "actor": "GL, SH",
+      "priority": "Medium",
+      "summary": "Laporan Excel downtime per mesin, kategori 4M, dan durasi"
+    }
+  ],
+  "outlines": [
+    {
+      "function_id": "MDM-S01",
+      "objective": "GL dan SH memantau kondisi line tanpa harus ke genba",
+      "timing": "Sepanjang shift",
+      "operation_flow": "Pengguna login SSO, memilih line, melihat kartu status tiap mesin dan grafik OEE",
+      "items": [
+        "Filter line dan shift",
+        "Kartu status mesin (Running/Stop/Alarm)",
+        "Daftar downtime aktif",
+        "Grafik OEE per shift",
+        "Tombol Unduh Laporan (ke MDM-R01)"
+      ]
+    },
+    {
+      "function_id": "MDM-S02",
+      "objective": "Menjaga data mesin dan target cycle time tetap benar",
+      "timing": "D-1 atau saat ada perubahan (Henkaten)",
+      "operation_flow": "GL mencari mesin, menambah atau mengubah data, menyimpan",
+      "items": [
+        "Search",
+        "Add",
+        "Edit",
+        "Delete",
+        "Kolom: kode mesin, nama, line, tag OPC UA, target cycle time"
+      ]
+    },
+    {
+      "function_id": "MDM-S03",
+      "objective": "Alasan downtime tercatat seragam dengan kategori 4M",
+      "timing": "Setelah TL cek mesin di genba",
+      "operation_flow": "TL membuka notifikasi, memilih event downtime, mengisi kategori dan alasan, simpan",
+      "items": [
+        "Daftar event downtime terbuka",
+        "Pilihan kategori 4M",
+        "Pilihan alasan (dari MDM-S06)",
+        "Catatan bebas",
+        "Centang Perlu Perbaikan (membuat tiket MDM-S05)",
+        "Simpan"
+      ]
+    },
+    {
+      "function_id": "MDM-S04",
+      "objective": "Menyediakan waktu kerja terencana sebagai dasar Availability",
+      "timing": "D-1",
+      "operation_flow": "GL memilih tanggal dan shift, mengisi jam kerja dan target unit, simpan",
+      "items": [
+        "Pilih tanggal dan shift",
+        "Jam kerja terencana",
+        "Istirahat terencana",
+        "Target unit",
+        "Simpan",
+        "Copy dari hari sebelumnya"
+      ]
+    },
+    {
+      "function_id": "MDM-S05",
+      "objective": "Maintenance menindaklanjuti kerusakan yang dilaporkan TL",
+      "timing": "Saat tiket masuk",
+      "operation_flow": "Maintenance melihat tiket baru, menerima, mengerjakan, lalu menutup dengan catatan",
+      "items": [
+        "Daftar tiket",
+        "Terima",
+        "Tutup tiket",
+        "Catatan perbaikan"
+      ]
+    },
+    {
+      "function_id": "MDM-S06",
+      "objective": "Daftar alasan downtime standar dan seragam",
+      "timing": "Saat ada perubahan standar",
+      "operation_flow": "Admin menambah atau menonaktifkan alasan per kategori 4M",
+      "items": [
+        "Search",
+        "Add",
+        "Edit",
+        "Nonaktifkan"
+      ]
+    },
+    {
+      "function_id": "MDM-B01",
+      "objective": "Data status mesin selalu terbaru",
+      "timing": "Setiap 5 detik",
+      "operation_flow": "Node-RED membaca tag OPC UA, memvalidasi, lalu menyimpan ke t_machine_status",
+      "items": [
+        "Input: tag status, counter OK, counter NG (OPC UA Server)",
+        "Output: t_machine_status",
+        "Trigger: interval 5 detik"
+      ]
+    },
+    {
+      "function_id": "MDM-B02",
+      "objective": "TL tahu ada downtime dalam hitungan menit",
+      "timing": "Setiap 1 menit",
+      "operation_flow": "Batch memeriksa mesin yang status Stop lebih dari 5 menit, membuat event, dan mengirim notifikasi",
+      "items": [
+        "Input: t_machine_status",
+        "Output: t_downtime_event, notifikasi ke TL",
+        "Trigger: interval 1 menit"
+      ]
+    },
+    {
+      "function_id": "MDM-B03",
+      "objective": "OEE tersedia tanpa hitung manual",
+      "timing": "Akhir tiap shift",
+      "operation_flow": "Batch mengambil rencana produksi, status mesin, dan counter, lalu menghitung OEE",
+      "items": [
+        "Input: t_production_plan, t_machine_status, t_downtime_event",
+        "Output: t_oee_shift",
+        "Trigger: jadwal akhir shift"
+      ]
+    },
+    {
+      "function_id": "MDM-B04",
+      "objective": "ERP menerima data downtime untuk perhitungan biaya",
+      "timing": "Harian 23:00",
+      "operation_flow": "Batch merekap downtime hari itu ke file CSV lalu mengirim ke folder interface ERP",
+      "items": [
+        "Input: t_downtime_event",
+        "Output: file CSV rekap downtime",
+        "Trigger: cron 23:00"
+      ]
+    },
+    {
+      "function_id": "MDM-R01",
+      "objective": "GL dan SH punya catatan downtime harian untuk rapat pagi",
+      "timing": "Harian",
+      "operation_flow": "Pengguna memilih tanggal dan line, lalu mengunduh Excel",
+      "items": [
+        "Kolom: tanggal, shift, mesin, mulai, selesai, durasi, kategori 4M, alasan, tiket"
+      ]
+    }
+  ],
+  "data": {
+    "tables": [
+      {
+        "name": "m_line",
+        "kind": "master",
+        "description": "Data line produksi",
+        "maintained_by": [
+          "MDM-S02"
+        ],
+        "columns": [
+          "line_code PK",
+          "line_name"
+        ]
+      },
+      {
+        "name": "m_machine",
+        "kind": "master",
+        "description": "Data mesin dan target cycle time",
+        "maintained_by": [
+          "MDM-S02"
+        ],
+        "columns": [
+          "machine_code PK",
+          "line_code FK",
+          "machine_name",
+          "opcua_tag",
+          "target_cycle_sec"
+        ]
+      },
+      {
+        "name": "m_downtime_reason",
+        "kind": "master",
+        "description": "Alasan downtime standar per kategori 4M",
+        "maintained_by": [
+          "MDM-S06"
+        ],
+        "columns": [
+          "reason_code PK",
+          "category_4m",
+          "reason_name",
+          "is_active"
+        ]
+      },
+      {
+        "name": "t_production_plan",
+        "kind": "transaction",
+        "description": "Rencana jam kerja dan target per shift",
+        "maintained_by": [
+          "MDM-S04"
+        ],
+        "columns": [
+          "plan_id PK",
+          "line_code FK",
+          "plan_date",
+          "shift",
+          "planned_minutes",
+          "target_units"
+        ]
+      },
+      {
+        "name": "t_machine_status",
+        "kind": "transaction",
+        "description": "Snapshot status mesin tiap 5 detik",
+        "maintained_by": [
+          "MDM-B01"
+        ],
+        "columns": [
+          "status_id PK",
+          "machine_code FK",
+          "captured_at",
+          "status",
+          "count_ok",
+          "count_ng"
+        ]
+      },
+      {
+        "name": "t_downtime_event",
+        "kind": "transaction",
+        "description": "Kejadian downtime dan alasannya",
+        "maintained_by": [
+          "MDM-B02",
+          "MDM-S03"
+        ],
+        "columns": [
+          "event_id PK",
+          "machine_code FK",
+          "start_at",
+          "end_at",
+          "reason_code FK",
+          "note"
+        ]
+      },
+      {
+        "name": "t_repair_ticket",
+        "kind": "transaction",
+        "description": "Tiket perbaikan untuk Maintenance",
+        "maintained_by": [
+          "MDM-S03",
+          "MDM-S05"
+        ],
+        "columns": [
+          "ticket_id PK",
+          "event_id FK",
+          "status",
+          "closed_at",
+          "repair_note"
+        ]
+      },
+      {
+        "name": "t_oee_shift",
+        "kind": "transaction",
+        "description": "Hasil OEE per mesin per shift",
+        "maintained_by": [
+          "MDM-B03"
+        ],
+        "columns": [
+          "oee_id PK",
+          "machine_code FK",
+          "plan_date",
+          "shift",
+          "availability",
+          "performance",
+          "quality",
+          "oee"
+        ]
+      }
+    ],
+    "relations": [
+      [
+        "m_line",
+        "m_machine",
+        "punya"
+      ],
+      [
+        "m_line",
+        "t_production_plan",
+        "direncanakan"
+      ],
+      [
+        "m_machine",
+        "t_machine_status",
+        "dipantau"
+      ],
+      [
+        "m_machine",
+        "t_downtime_event",
+        "mengalami"
+      ],
+      [
+        "m_downtime_reason",
+        "t_downtime_event",
+        "menjelaskan"
+      ],
+      [
+        "t_downtime_event",
+        "t_repair_ticket",
+        "memicu"
+      ],
+      [
+        "m_machine",
+        "t_oee_shift",
+        "diukur"
+      ]
+    ]
+  },
+  "systems": [
+    {
+      "name": "MDM",
+      "scope": "New",
+      "description": "Sistem yang dibangun (target)"
+    },
+    {
+      "name": "OPC UA Server",
+      "scope": "Local",
+      "description": "Gateway data PLC di Line A"
+    },
+    {
+      "name": "SSO Perusahaan",
+      "scope": "Local",
+      "description": "Autentikasi pengguna"
+    },
+    {
+      "name": "Notifikasi (Email/Chat)",
+      "scope": "Local",
+      "description": "Pengiriman pesan ke TL"
+    },
+    {
+      "name": "ERP",
+      "scope": "Global",
+      "description": "Perhitungan biaya downtime"
+    }
+  ],
+  "interfaces": [
+    {
+      "id": "IF-01",
+      "name": "Status Mesin",
+      "description": "Baca tag status dan counter mesin",
+      "related_system": "OPC UA Server",
+      "direction": "IN",
+      "type": "OPC UA",
+      "frequency": "Setiap 5 detik",
+      "timing": "24 jam",
+      "tool": "Node-RED",
+      "volume": "50 mesin per baca",
+      "function_id": "MDM-B01"
+    },
+    {
+      "id": "IF-02",
+      "name": "Login SSO",
+      "description": "Autentikasi dan data peran pengguna",
+      "related_system": "SSO Perusahaan",
+      "direction": "IN",
+      "type": "API",
+      "frequency": "Saat login",
+      "timing": "Real-time",
+      "tool": "-",
+      "volume": "Sekitar 60 pengguna",
+      "function_id": "MDM-S01"
+    },
+    {
+      "id": "IF-03",
+      "name": "Notifikasi Downtime",
+      "description": "Kirim pesan downtime ke TL",
+      "related_system": "Notifikasi (Email/Chat)",
+      "direction": "OUT",
+      "type": "API",
+      "frequency": "Per kejadian",
+      "timing": "Real-time",
+      "tool": "Queue",
+      "volume": "Sekitar 30 pesan per hari",
+      "function_id": "MDM-B02"
+    },
+    {
+      "id": "IF-04",
+      "name": "Rekap Downtime Harian",
+      "description": "File CSV rekap downtime untuk ERP",
+      "related_system": "ERP",
+      "direction": "OUT",
+      "type": "File CSV",
+      "frequency": "Harian",
+      "timing": "23:00",
+      "tool": "Cron",
+      "volume": "Sekitar 200 baris",
+      "function_id": "MDM-B04"
+    }
+  ],
+  "reports": [
+    {
+      "function_id": "MDM-R01",
+      "name": "Laporan Downtime Harian",
+      "format": "Excel",
+      "user": "GL, SH",
+      "frequency": "Harian",
+      "trigger": "Tombol unduh di MDM-S01"
+    }
+  ],
+  "roles": {
+    "roles": [
+      "Admin IT",
+      "GL",
+      "TL",
+      "Maintenance",
+      "SH"
+    ],
+    "matrix": {
+      "MDM-S01": {
+        "Admin IT": "V",
+        "GL": "V",
+        "TL": "V",
+        "Maintenance": "V",
+        "SH": "V"
+      },
+      "MDM-S02": {
+        "Admin IT": "CRUD",
+        "GL": "CRUD",
+        "TL": "V",
+        "Maintenance": "V",
+        "SH": "V"
+      },
+      "MDM-S03": {
+        "Admin IT": "V",
+        "GL": "V",
+        "TL": "CRU",
+        "Maintenance": "V",
+        "SH": "V"
+      },
+      "MDM-S04": {
+        "Admin IT": "V",
+        "GL": "CRUD",
+        "TL": "V",
+        "Maintenance": "-",
+        "SH": "V"
+      },
+      "MDM-S05": {
+        "Admin IT": "V",
+        "GL": "V",
+        "TL": "V",
+        "Maintenance": "RU",
+        "SH": "V"
+      },
+      "MDM-S06": {
+        "Admin IT": "CRUD",
+        "GL": "V",
+        "TL": "-",
+        "Maintenance": "-",
+        "SH": "-"
+      },
+      "MDM-R01": {
+        "Admin IT": "V",
+        "GL": "V",
+        "TL": "-",
+        "Maintenance": "-",
+        "SH": "V"
+      }
+    }
+  },
+  "nfr": [
+    {
+      "category": "Response time",
+      "requirement": "Dashboard tampil",
+      "target": "Kurang dari 3 detik (normal), kurang dari 5 detik (peak)"
+    },
+    {
+      "category": "Latency data",
+      "requirement": "Data mesin sampai ke dashboard",
+      "target": "Maksimal 10 detik"
+    },
+    {
+      "category": "Batch",
+      "requirement": "Hitung OEE per shift",
+      "target": "Selesai kurang dari 5 menit"
+    },
+    {
+      "category": "Availability",
+      "requirement": "Jam operasi",
+      "target": "24 jam, 3 shift"
+    },
+    {
+      "category": "Kapasitas",
+      "requirement": "Jumlah mesin",
+      "target": "50 mesin, siap 200 mesin"
+    },
+    {
+      "category": "Retensi",
+      "requirement": "Penyimpanan data",
+      "target": "2 tahun"
+    },
+    {
+      "category": "Keamanan",
+      "requirement": "Akses",
+      "target": "SSO dan role access matrix; sistem tidak menulis ke PLC"
+    }
+  ],
+  "questions": [
+    {
+      "id": "Q1",
+      "question": "Apakah mesin idle karena menunggu part dihitung sebagai downtime?",
+      "related": "MDM-B02, MDM-B03"
+    },
+    {
+      "id": "Q2",
+      "question": "Siapa yang approve jika alasan downtime diubah setelah disimpan?",
+      "related": "MDM-S03"
+    },
+    {
+      "id": "Q3",
+      "question": "Batas 5 menit sama untuk semua mesin atau per jenis mesin?",
+      "related": "MDM-B02, MDM-S02"
+    },
+    {
+      "id": "Q4",
+      "question": "Data downtime dari checksheet lama perlu dimigrasi?",
+      "related": "06 Data Migration"
+    },
+    {
+      "id": "Q5",
+      "question": "Format CSV dan folder interface ERP sudah ada standarnya?",
+      "related": "IF-04"
+    }
+  ]
+}
