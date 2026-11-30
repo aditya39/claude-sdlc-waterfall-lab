@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8"><title>MDM-S06 Master Alasan Downtime</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+body{font-family:system-ui,sans-serif;margin:0;background:#f8fafc;color:#1e293b}
+header{background:#0f172a;color:#fff;padding:14px 24px}header small{color:#94a3b8;display:block}
+main{padding:24px;max-width:1000px}.bar{display:flex;gap:8px;margin:16px 0;flex-wrap:wrap}
+input,select{padding:8px;border:1px solid #cbd5e1;border-radius:6px}button{padding:8px 14px;border-radius:6px;border:1px solid #cbd5e1;background:#fff;cursor:pointer}
+button.primary{background:#0f172a;color:#fff}table{width:100%;border-collapse:collapse;background:#fff}
+th,td{padding:8px 10px;border-top:1px solid #e2e8f0;text-align:left}th{background:#f1f5f9}
+tr.sel{background:#fef9c3}.off{color:#94a3b8}#msg{min-height:20px;color:#b91c1c}
+dialog{border:1px solid #cbd5e1;border-radius:8px}dialog label{display:block;margin:8px 0}
+</style></head>
+<body>
+<header><strong>MDM-S06 · Master Alasan Downtime</strong><small>Prototype solusi Hari 3 (data fiktif, disimpan di localStorage)</small></header>
+<main>
+<div class="bar">
+  <select id="fCat"><option value="">Semua kategori 4M</option><option>Man</option><option>Machine</option><option>Method</option><option>Material</option></select>
+  <input id="fText" placeholder="Cari alasan">
+  <button class="primary" id="btnSearch">Search</button>
+  <button id="btnAdd">Add</button><button id="btnEdit">Edit</button><button id="btnOff">Nonaktifkan</button>
+</div>
+<div id="msg"></div>
+<table><thead><tr><th>Kode</th><th>Kategori 4M</th><th>Alasan</th><th>Aktif</th></tr></thead><tbody id="rows"></tbody></table>
+</main>
+<dialog id="dlg"><form method="dialog" id="frm">
+  <h3 id="dlgTitle">Tambah alasan</h3>
+  <label>Kode <input id="iCode" required pattern="R-[0-9]{2}" placeholder="R-04"></label>
+  <label>Kategori 4M <select id="iCat"><option>Man</option><option>Machine</option><option>Method</option><option>Material</option></select></label>
+  <label>Alasan <input id="iName" required maxlength="60"></label>
+  <div class="bar"><button class="primary" value="ok">Simpan</button><button value="cancel" formnovalidate>Batal</button></div>
+</form></dialog>
+<script>
+const KEY = "mdm-s06";
+const seed = [
+  {code:"R-01", cat:"Machine", name:"Sensor error", active:true},
+  {code:"R-02", cat:"Material", name:"Part terlambat", active:true},
+  {code:"R-03", cat:"Man", name:"Operator belum hadir", active:true}];
+let data = JSON.parse(localStorage.getItem(KEY) || "null") || seed, sel = null, mode = "add";
+const $ = id => document.getElementById(id), save = () => localStorage.setItem(KEY, JSON.stringify(data));
+function render() {
+  const c = $("fCat").value, t = $("fText").value.toLowerCase();
+  $("rows").innerHTML = data.filter(r => (!c || r.cat === c) && r.name.toLowerCase().includes(t))
+    .map(r => `<tr data-code="${r.code}" class="${r.code === sel ? "sel" : ""} ${r.active ? "" : "off"}"><td>${r.code}</td><td>${r.cat}</td><td>${r.name}</td><td>${r.active ? "Ya" : "Tidak"}</td></tr>`).join("");
+}
+$("rows").onclick = e => { const tr = e.target.closest("tr"); if (tr) { sel = tr.dataset.code; $("msg").textContent = ""; render(); } };
+$("btnSearch").onclick = render;
+$("btnAdd").onclick = () => { mode = "add"; $("dlgTitle").textContent = "Tambah alasan"; $("iCode").disabled = false; $("frm").reset(); $("dlg").showModal(); };
+$("btnEdit").onclick = () => {
+  const r = data.find(x => x.code === sel); if (!r) return $("msg").textContent = "Pilih satu baris dulu.";
+  mode = "edit"; $("dlgTitle").textContent = "Ubah alasan"; $("iCode").value = r.code; $("iCode").disabled = true; $("iCat").value = r.cat; $("iName").value = r.name; $("dlg").showModal(); };
+$("btnOff").onclick = () => {
+  const r = data.find(x => x.code === sel); if (!r) return $("msg").textContent = "Pilih satu baris dulu.";
+  if (confirm(`Nonaktifkan ${r.code} ${r.name}?`)) { r.active = false; save(); render(); } };
+$("dlg").onclose = () => {
+  if ($("dlg").returnValue !== "ok") return;
+  const code = $("iCode").value.trim(), name = $("iName").value.trim();
+  if (mode === "add" && data.some(x => x.code === code)) return $("msg").textContent = `Kode ${code} sudah ada.`;
+  if (mode === "add") data.push({code, cat:$("iCat").value, name, active:true});
+  else Object.assign(data.find(x => x.code === sel), {cat:$("iCat").value, name});
+  save(); render(); };
+render();
+</script>
+</body></html>
