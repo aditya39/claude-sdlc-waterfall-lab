@@ -342,7 +342,88 @@
         "Daftar downtime aktif",
         "Grafik OEE per shift",
         "Tombol Unduh Laporan (ke MDM-R01)"
-      ]
+      ],
+      "screen": {
+        "layout": "dashboard",
+        "filters": [
+          "Line",
+          "Tanggal",
+          "Shift"
+        ],
+        "kpis": [
+          [
+            "OEE",
+            "82,4%"
+          ],
+          [
+            "Availability",
+            "90,1%"
+          ],
+          [
+            "Performance",
+            "94,0%"
+          ],
+          [
+            "Quality",
+            "97,3%"
+          ]
+        ],
+        "cards": [
+          [
+            "M-01 Press",
+            "Running"
+          ],
+          [
+            "M-02 Welding",
+            "Stop 7 mnt"
+          ],
+          [
+            "M-03 Welding",
+            "Running"
+          ],
+          [
+            "M-04 Painting",
+            "Alarm"
+          ],
+          [
+            "M-05 Assy",
+            "Running"
+          ],
+          [
+            "M-06 Assy",
+            "Running"
+          ]
+        ],
+        "columns": [
+          "Mesin",
+          "Mulai",
+          "Durasi",
+          "Kategori 4M",
+          "Status"
+        ],
+        "rows": [
+          [
+            "M-02 Welding",
+            "08:12",
+            "7 mnt",
+            "Belum diisi",
+            "Terbuka"
+          ],
+          [
+            "M-04 Painting",
+            "07:55",
+            "24 mnt",
+            "Machine",
+            "Tiket MT"
+          ]
+        ],
+        "buttons": [
+          "Unduh Laporan"
+        ],
+        "links": {
+          "Unduh Laporan": "MDM-R01"
+        }
+      }
     },
     {
       "function_id": "MDM-S02",
@@ -355,7 +436,50 @@
         "Edit",
         "Delete",
         "Kolom: kode mesin, nama, line, tag OPC UA, target cycle time"
-      ]
+      ],
+      "screen": {
+        "layout": "list",
+        "filters": [
+          "Line",
+          "Kode/Nama mesin"
+        ],
+        "columns": [
+          "Kode",
+          "Nama Mesin",
+          "Line",
+          "Tag OPC UA",
+          "Target CT (detik)"
+        ],
+        "rows": [
+          [
+            "M-01",
+            "Press 01",
+            "Line A",
+            "ns=2;s=LA.M01",
+            "45"
+          ],
+          [
+            "M-02",
+            "Welding 01",
+            "Line A",
+            "ns=2;s=LA.M02",
+            "60"
+          ],
+          [
+            "M-03",
+            "Welding 02",
+            "Line A",
+            "ns=2;s=LA.M03",
+            "60"
+          ]
+        ],
+        "buttons": [
+          "Search",
+          "Add",
+          "Edit",
+          "Delete"
+        ]
+      }
     },
     {
       "function_id": "MDM-S03",
@@ -369,7 +493,49 @@
         "Catatan bebas",
         "Centang Perlu Perbaikan (membuat tiket MDM-S05)",
         "Simpan"
-      ]
+      ],
+      "screen": {
+        "layout": "form",
+        "list_title": "Event downtime terbuka",
+        "columns": [
+          "Mesin",
+          "Mulai",
+          "Durasi"
+        ],
+        "rows": [
+          [
+            "M-02 Welding",
+            "08:12",
+            "7 mnt"
+          ]
+        ],
+        "fields": [
+          [
+            "Kategori 4M",
+            "select",
+            "Man / Machine / Method / Material"
+          ],
+          [
+            "Alasan",
+            "select",
+            "Dari Master Alasan Downtime"
+          ],
+          [
+            "Catatan",
+            "textarea",
+            ""
+          ],
+          [
+            "Perlu perbaikan",
+            "checkbox",
+            "Buat tiket ke Maintenance"
+          ]
+        ],
+        "buttons": [
+          "Simpan",
+          "Batal"
+        ]
+      }
     },
     {
       "function_id": "MDM-S04",
@@ -383,7 +549,41 @@
         "Target unit",
         "Simpan",
         "Copy dari hari sebelumnya"
-      ]
+      ],
+      "screen": {
+        "layout": "form",
+        "fields": [
+          [
+            "Tanggal",
+            "date",
+            "2027-01-11"
+          ],
+          [
+            "Shift",
+            "select",
+            "Shift 1 (07:00-15:30)"
+          ],
+          [
+            "Jam kerja terencana (menit)",
+            "number",
+            "460"
+          ],
+          [
+            "Istirahat terencana (menit)",
+            "number",
+            "50"
+          ],
+          [
+            "Target unit",
+            "number",
+            "420"
+          ]
+        ],
+        "buttons": [
+          "Simpan",
+          "Copy dari hari sebelumnya"
+        ]
+      }
     },
     {
       "function_id": "MDM-S05",
@@ -395,7 +595,41 @@
         "Terima",
         "Tutup tiket",
         "Catatan perbaikan"
-      ]
+      ],
+      "screen": {
+        "layout": "list",
+        "filters": [
+          "Status",
+          "Mesin"
+        ],
+        "columns": [
+          "No Tiket",
+          "Mesin",
+          "Dibuat",
+          "Status",
+          "Catatan"
+        ],
+        "rows": [
+          [
+            "T-0107",
+            "M-04 Painting",
+            "08:20",
+            "Baru",
+            ""
+          ],
+          [
+            "T-0106",
+            "M-01 Press",
+            "Kemarin",
+            "Selesai",
+            "Ganti sensor"
+          ]
+        ],
+        "buttons": [
+          "Terima",
+          "Tutup tiket"
+        ]
+      }
     },
     {
       "function_id": "MDM-S06",
@@ -407,7 +641,45 @@
         "Add",
         "Edit",
         "Nonaktifkan"
-      ]
+      ],
+      "screen": {
+        "layout": "list",
+        "filters": [
+          "Kategori 4M"
+        ],
+        "columns": [
+          "Kode",
+          "Kategori 4M",
+          "Alasan",
+          "Aktif"
+        ],
+        "rows": [
+          [
+            "R-01",
+            "Machine",
+            "Sensor error",
+            "Ya"
+          ],
+          [
+            "R-02",
+            "Material",
+            "Part terlambat",
+            "Ya"
+          ],
+          [
+            "R-03",
+            "Man",
+            "Operator belum hadir",
+            "Ya"
+          ]
+        ],
+        "buttons": [
+          "Search",
+          "Add",
+          "Edit",
+          "Nonaktifkan"
+        ]
+      }
     },
     {
       "function_id": "MDM-B01",

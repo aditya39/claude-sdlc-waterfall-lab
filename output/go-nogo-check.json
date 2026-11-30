@@ -44,10 +44,8 @@
   {
     "group": "Function",
     "check": "Setiap Screen punya Screen Image (spesifikasi layar di Function Outline)",
-    "status": "BELUM",
-    "problems": [
-      "Screen Image belum dibuat (dikerjakan di Hari 2 dengan /screen-image)"
-    ]
+    "status": "OK",
+    "problems": []
   },
   {
     "group": "Function",

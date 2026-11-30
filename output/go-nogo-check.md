@@ -9,7 +9,7 @@
 | BPF | Alur dan lane valid | OK | - |
 | Function | Semua master data punya maintenance screen | OK | - |
 | Function | Proses sistem di BPF punya Function Outline (dokumen UISS di fase DR) | OK | - |
-| Function | Setiap Screen punya Screen Image (spesifikasi layar di Function Outline) | BELUM | Screen Image belum dibuat (dikerjakan di Hari 2 dengan /screen-image) |
+| Function | Setiap Screen punya Screen Image (spesifikasi layar di Function Outline) | OK | - |
 | Function | Approval Matrix dan Role Access Matrix didefinisikan | OK | - |
 | Konsistensi | Function ID di BPF ada di Function List | OK | - |
 | Konsistensi | Setiap fungsi di Function List muncul di BPF | OK | - |
@@ -17,4 +17,4 @@
 | Konsistensi | Interface List merujuk fungsi dan sistem yang ada | OK | - |
 | Konsistensi | Relasi data merujuk tabel yang ada | OK | - |
 
-**Ringkasan:** 14 item, 0 NG, 1 belum, 1 perlu cek manual.
+**Ringkasan:** 14 item, 0 NG, 0 belum, 1 perlu cek manual.
